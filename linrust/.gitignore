@@ -1,0 +1,7 @@
+dist/
+node_modules/
+**/target/
+src-tauri/gen/schemas/
+*.rs.bk
+
+# Cargo.lock 为应用锁文件，必须提交，勿忽略

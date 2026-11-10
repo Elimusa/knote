@@ -1,0 +1,304 @@
+{
+  "tools": [
+    {
+      "name": "add_schedule",
+      "description": "Create a schedule/reminder/todo item. date MUST be an absolute YYYY-MM-DD date (convert from the current time yourself; never fill in relative words like \"tomorrow\"), time is HH:mm.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "description": "Date, YYYY-MM-DD"
+          },
+          "time": {
+            "type": "string",
+            "description": "Time, HH:mm (24-hour)"
+          },
+          "title": {
+            "type": "string",
+            "description": "Schedule title, keep it short"
+          },
+          "detail": {
+            "type": "string",
+            "description": "Optional extra note"
+          }
+        },
+        "required": [
+          "date",
+          "time",
+          "title"
+        ]
+      }
+    },
+    {
+      "name": "add_note",
+      "description": "Create a note/memo (a short factual or to-do record).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Note title"
+          },
+          "content": {
+            "type": "string",
+            "description": "Note body in Markdown. Headings, lists, tables and fenced code blocks are rendered; a ```mermaid fenced block is rendered as a diagram."
+          }
+        },
+        "required": [
+          "title",
+          "content"
+        ]
+      }
+    },
+    {
+      "name": "add_essay",
+      "description": "Create an essay/reflection/long-form piece (opinionated, paragraph-form writing).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Essay title"
+          },
+          "body": {
+            "type": "string",
+            "description": "Essay body in Markdown; it is rendered as rich text. A ```mermaid fenced block becomes a diagram."
+          }
+        },
+        "required": [
+          "title",
+          "body"
+        ]
+      }
+    },
+    {
+      "name": "search",
+      "description": "Full-text search across schedules/notes/essays. Use when the user wants to view existing content or find a record.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search keyword"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "delete_item",
+      "description": "Delete an item (moved to Trash, restorable by the user). Must provide kind and a numeric id (id comes from the #number in the data summary; never guess or invent it). Locked (🔒) items are rejected.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "description": "Item type",
+            "enum": [
+              "schedule",
+              "notes",
+              "essays"
+            ]
+          },
+          "id": {
+            "type": "integer",
+            "description": "Item ID"
+          }
+        },
+        "required": [
+          "kind",
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "lock_item",
+      "description": "Lock an item to prevent accidental edit/delete (xp05 FR-60f). Must provide kind and the #id from the data summary. Lock only: unlocking must be done by the user clicking the lock icon in the UI and confirming. You have no unlock ability; if asked to unlock, just explain this honestly.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "description": "Item type",
+            "enum": [
+              "schedule",
+              "notes",
+              "essays"
+            ]
+          },
+          "id": {
+            "type": "integer",
+            "description": "Item ID"
+          }
+        },
+        "required": [
+          "kind",
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "toggle_schedule",
+      "description": "Mark a schedule item done or not-done. Must provide the #id from the data summary. Locked (🔒) schedules are rejected.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Schedule ID"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "update_schedule",
+      "description": "Update the time/title/note of an existing schedule. Must provide the #id from the data summary; pass only the fields to change. date is an absolute YYYY-MM-DD date, time is HH:mm. Locked (🔒) schedules are rejected.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Schedule ID"
+          },
+          "date": {
+            "type": "string",
+            "description": "New date YYYY-MM-DD (omit if unchanged)"
+          },
+          "time": {
+            "type": "string",
+            "description": "New time HH:mm (omit if unchanged)"
+          },
+          "title": {
+            "type": "string",
+            "description": "New title (omit if unchanged)"
+          },
+          "detail": {
+            "type": "string",
+            "description": "New note (omit if unchanged)"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "update_note",
+      "description": "Update the title/body of an existing note. Must provide the #id from the data summary; pass only the fields to change. Locked (🔒) notes are rejected.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Note ID"
+          },
+          "title": {
+            "type": "string",
+            "description": "New title (omit if unchanged)"
+          },
+          "content": {
+            "type": "string",
+            "description": "New body in Markdown (omit if unchanged)"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "update_essay",
+      "description": "Update the title/body of an existing essay. Must provide the #id from the data summary; pass only the fields to change. Locked (🔒) essays are rejected.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Essay ID"
+          },
+          "title": {
+            "type": "string",
+            "description": "New title (omit if unchanged)"
+          },
+          "body": {
+            "type": "string",
+            "description": "New body in Markdown (omit if unchanged)"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "open_tab",
+      "description": "Open a tab only, without modifying any data. Use when the user wants to view a category of content.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "description": "Tab type",
+            "enum": [
+              "schedule",
+              "notes",
+              "essays",
+              "search"
+            ]
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      }
+    }
+  ],
+  "webTools": [
+    {
+      "name": "web_search",
+      "description": "Search the internet for information; returns several web results (title / snippet / url / publish date). Use ONLY when the question needs real-time or public information from outside this app (news, prices, references, others’ opinions). For the user’s own schedules/notes/essays always use the search tool, never this one. Results are automatically collected into a \"Web results\" tab for the user to review; do NOT try to write them into a note or essay.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search keywords, concise, strip conversational filler"
+          },
+          "count": {
+            "type": "integer",
+            "description": "Desired number of results, default 5, max 10"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "fetch_url",
+      "description": "Fetch a web page and extract its main text, for reading one of the web_search results in depth. One URL per call; http/https only. If it fails (paywall / anti-bot / needs JS rendering) the reason is returned honestly; then try another result or tell the user — do not retry the same URL repeatedly.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Full URL including scheme"
+          },
+          "max_chars": {
+            "type": "integer",
+            "description": "Body truncation length, default 4000, max 12000"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    }
+  ]
+}

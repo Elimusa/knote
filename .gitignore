@@ -1,0 +1,45 @@
+# 依赖
+node_modules/
+
+# 构建产物
+dist/
+out/
+
+# Rust / Cargo：workspace 的 target/ 位置随项目结构变化，用通配覆盖任意层级
+**/target/
+*.rs.bk
+# 注意：Cargo.lock（应用层）必须提交，不要加入忽略
+
+# 语义检索模型权重（xr06）：~24MB 二进制不入 git，由 linrust/scripts/fetch-model.mjs 下载
+linrust/src-tauri/assets/*.onnx
+
+# Electron / 打包缓存
+.electron-cache/
+.electron-builder-cache/
+
+# 日志
+*.log
+
+# 操作系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# 开发过程文档（批次拆分、草稿、实测记录）：本地工作台，不提交；
+# 成果蒸馏进 changelogs/ 后提交
+tasks/*
+!tasks/.gitkeep
+
+.screenshots
+.devdata
+.trae-html-share-packages
+logs/
+tmp
+
+.trae
+.workbuddy

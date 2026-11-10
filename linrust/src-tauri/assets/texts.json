@@ -1,0 +1,46 @@
+{
+  "ZH": {
+    "noModel": "我还没法工作：尚未配置模型。\n请到 头像 → 模型管理 添加一个模型并设为当前。",
+    "unavailable.misconfigured": "我现在没法工作：模型配置有问题（API Key 无效，或模型 ID / 接口地址不对）。\n\n请到 头像 → 模型管理 检查该模型的配置，改好后点「测试连接」确认。\n这期间你仍可以在右侧页签里手动增删改日程、记事、随笔，也能搜索。",
+    "unavailable.offline": "我现在没法理解你的话：网络连接不上（或请求超时）。\n\n这期间你仍可以在右侧页签里手动增删改日程、记事、随笔，也能搜索。\n恢复后点上方横幅的「重试」，或直接重发这句话。",
+    "unavailable.limited": "我现在没法理解你的话：模型服务商暂时不可用（限流或服务端错误）。\n\n这期间你仍可以在右侧页签里手动增删改日程、记事、随笔，也能搜索。\n恢复后点上方横幅的「重试」，或直接重发这句话。",
+    "modelFailed": "模型调用失败：{message}\n\n请稍后重试，或到 头像 → 模型管理 检查该模型的配置。",
+    "truncatedNoBody": "（模型输出被 max_tokens 截断，未产出正文。推理模型需更大的输出预算，请到 头像 → 设置 调高“请求超时”并重试，或换用非推理模型。）",
+    "emptyReply": "（模型没有返回内容）",
+    "truncatedWithActs": "（模型输出被 max_tokens 截断，以下动作已执行，但正文可能不完整）",
+    "stopped": "（已停止）"
+  },
+  "EN": {
+    "noModel": "I can’t work yet: no model is configured.\nGo to Avatar → Models to add a model and set it as current.",
+    "unavailable.misconfigured": "I can’t work right now: the model configuration is wrong (invalid API Key, or wrong model ID / endpoint).\n\nGo to Avatar → Models to check this model’s configuration, then click “Test connection” to confirm.\nIn the meantime you can still add/edit/delete schedules, notes and essays in the right-hand tabs, and search.",
+    "unavailable.offline": "I can’t understand you right now: the network is unreachable (or the request timed out).\n\nIn the meantime you can still add/edit/delete schedules, notes and essays in the right-hand tabs, and search.\nOnce restored, click “Retry” on the banner above, or simply send the message again.",
+    "unavailable.limited": "I can’t understand you right now: the model provider is temporarily unavailable (rate-limited or server error).\n\nIn the meantime you can still add/edit/delete schedules, notes and essays in the right-hand tabs, and search.\nOnce restored, click “Retry” on the banner above, or simply send the message again.",
+    "modelFailed": "Model call failed: {message}\n\nPlease retry later, or check this model’s configuration under Avatar → Models.",
+    "truncatedNoBody": "(The model output was truncated by max_tokens and produced no body. Reasoning models need a larger output budget; raise “Request timeout” under Avatar → Settings and retry, or switch to a non-reasoning model.)",
+    "emptyReply": "(The model returned no content)",
+    "truncatedWithActs": "(The model output was truncated by max_tokens; the actions below were performed, but the body may be incomplete)",
+    "stopped": "(stopped)"
+  },
+  "FR": {
+    "noModel": "Je ne peux pas encore travailler : aucun modèle n’est configuré.\nAllez dans Avatar → Modèles pour ajouter un modèle et le définir comme actuel.",
+    "unavailable.misconfigured": "Je ne peux pas travailler pour le moment : la configuration du modèle est incorrecte (clé API invalide, ou ID de modèle / URL d’accès erroné).\n\nAllez dans Avatar → Modèles pour vérifier la configuration de ce modèle, puis cliquez sur « Tester la connexion » pour confirmer.\nEn attendant, vous pouvez toujours ajouter/modifier/supprimer des événements, notes et textes dans les onglets de droite, et rechercher.",
+    "unavailable.offline": "Je ne peux pas vous comprendre pour le moment : le réseau est inaccessible (ou la requête a expiré).\n\nEn attendant, vous pouvez toujours ajouter/modifier/supprimer des événements, notes et textes dans les onglets de droite, et rechercher.\nUne fois le réseau rétabli, cliquez sur « Réessayer » dans la bannière ci-dessus, ou renvoyez simplement le message.",
+    "unavailable.limited": "Je ne peux pas vous comprendre pour le moment : le fournisseur du modèle est temporairement indisponible (limite de débit ou erreur serveur).\n\nEn attendant, vous pouvez toujours ajouter/modifier/supprimer des événements, notes et textes dans les onglets de droite, et rechercher.\nUne fois le service rétabli, cliquez sur « Réessayer » dans la bannière ci-dessus, ou renvoyez simplement le message.",
+    "modelFailed": "Échec de l’appel au modèle : {message}\n\nVeuillez réessayer plus tard, ou vérifier la configuration de ce modèle dans Avatar → Modèles.",
+    "truncatedNoBody": "(La sortie du modèle a été tronquée par max_tokens et n’a produit aucun texte. Les modèles de raisonnement nécessitent un budget de sortie plus élevé ; augmentez « Délai d’expiration de la requête » dans Avatar → Paramètres et réessayez, ou passez à un modèle sans raisonnement.)",
+    "emptyReply": "(Le modèle n’a renvoyé aucun contenu)",
+    "truncatedWithActs": "(La sortie du modèle a été tronquée par max_tokens ; les actions ci-dessous ont été exécutées, mais le texte peut être incomplet)",
+    "stopped": "(arrêté)"
+  },
+  "RU": {
+    "noModel": "Я пока не могу работать: модель не настроена.\nПерейдите в Аватар → Модели, добавьте модель и сделайте её текущей.",
+    "unavailable.misconfigured": "Я сейчас не могу работать: модель настроена неверно (недействительный ключ API, либо неверный ID модели / URL эндпоинта).\n\nПерейдите в Аватар → Модели, проверьте конфигурацию этой модели и нажмите «Проверить соединение».\nПока вы можете вручную добавлять, изменять и удалять события, заметки и эссе на вкладках справа, а также искать.",
+    "unavailable.offline": "Я сейчас не могу вас понять: сеть недоступна (или истекло время запроса).\n\nПока вы можете вручную добавлять, изменять и удалять события, заметки и эссе на вкладках справа, а также искать.\nКогда соединение восстановится, нажмите «Повторить» на баннере выше или просто отправьте сообщение заново.",
+    "unavailable.limited": "Я сейчас не могу вас понять: провайдер модели временно недоступен (ограничение частоты или ошибка сервера).\n\nПока вы можете вручную добавлять, изменять и удалять события, заметки и эссе на вкладках справа, а также искать.\nКогда сервис восстановится, нажмите «Повторить» на баннере выше или просто отправьте сообщение заново.",
+    "modelFailed": "Сбой вызова модели: {message}\n\nПовторите попытку позже или проверьте конфигурацию этой модели в разделе Аватар → Модели.",
+    "truncatedNoBody": "(Вывод модели был обрезан из-за max_tokens и не содержал текста. Моделям с рассуждением нужен больший бюджет вывода; увеличьте «Тайм-аут запроса» в разделе Аватар → Настройки и повторите, или переключитесь на модель без рассуждений.)",
+    "emptyReply": "(Модель не вернула содержимое)",
+    "truncatedWithActs": "(Вывод модели был обрезан из-за max_tokens; действия ниже выполнены, но текст может быть неполным)",
+    "stopped": "(остановлено)"
+  }
+}

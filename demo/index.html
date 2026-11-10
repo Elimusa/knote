@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Knote</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- ========== 左栏：贯穿全高（logo / 消息 / 输入） ========== -->
+    <aside class="chat">
+      <div class="chat-top">
+        <div class="logo">K</div>
+        <span>Knote</span>
+        <span class="spacer"></span>
+        <button class="ibtn" id="btnNewChat" title="新增对话">
+          <svg width="14" height="14" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+        <button class="ibtn" id="btnHistory" title="历史对话">
+          <svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 5v3.2l2.2 1.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </button>
+        <div class="pop wide" id="popHistory"></div>
+      </div>
+
+      <!-- AI 可用性横幅（ER-05）：常驻左栏顶部，不可用时说明原因与恢复路径 -->
+      <div id="offlineBanner"></div>
+
+      <div class="messages" id="messages"></div>
+
+      <div class="chat-input">
+        <div class="ci-row">
+          <!-- 附件按钮用 lucide 图标（emoji 字形跨机器不一致，产品同口径） -->
+          <button class="ci-attach" id="btnFile" title="添加附件"><span class="ci-ic" data-ico="paperclip"></span>文件</button>
+          <button class="ci-attach" id="btnImage" title="添加附件"><span class="ci-ic" data-ico="image"></span>图片</button>
+          <div class="ci-files" id="fileChips"></div>
+          <input type="file" id="fileInput" multiple hidden>
+          <input type="file" id="imageInput" accept="image/*" multiple hidden>
+        </div>
+        <textarea id="chatInput" placeholder="说些什么…"></textarea>
+        <div class="ci-row ci-row3">
+          <select class="ci-model" id="ciModel" title="当前模型"></select>
+          <!-- 流式期间「发送」变为「停止」（M05）：同一位置切换，不并排 -->
+          <button id="sendBtn" disabled>发送</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ========== 右栏：顶部页签 + 头像，下部页签内容 ========== -->
+    <section class="right">
+      <div class="right-top">
+        <div class="tabs" id="tabs"></div>
+        <div class="avatar" id="avatar" title="菜单">U</div>
+
+        <!-- 头像菜单：所有配置项都以页签打开 -->
+        <div class="pop" id="popAvatar">
+          <div class="pop-item" data-act="settings"><span class="ico">⚙</span><span class="lbl">系统设置</span></div>
+          <div class="pop-item" data-act="personal"><span class="ico">👤</span><span class="lbl">个人信息</span></div>
+          <div class="pop-item" data-act="prefs"><span class="ico">🎨</span><span class="lbl">偏好设置</span></div>
+          <div class="pop-sep"></div>
+          <div class="pop-item" data-act="models"><span class="ico">🧩</span><span class="lbl">模型管理</span></div>
+          <div class="pop-sep"></div>
+          <div class="pop-item" data-act="about"><span class="ico">ℹ</span><span class="lbl">关于</span></div>
+          <div class="pop-item" data-act="trash"><span class="ico">🗑</span><span class="lbl">回收站</span><span class="pop-n" id="popTrashN"></span></div>
+        </div>
+      </div>
+
+      <!-- 只读模式横幅（FR-57）：数据格式比软件新时不可收起 -->
+      <div id="readonlyBanner"></div>
+
+      <div class="tab-content" id="tabContent"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- ========== 日程编辑抽屉（FR-51：右侧滑入，非居中弹窗） ========== -->
+  <div class="drawer-mask" id="mSchDrawer">
+    <div class="drawer" role="dialog" aria-label="日程">
+      <div class="drawer-h"><h2 id="sdTitle">新建日程</h2><div class="cl" data-close-drawer="mSchDrawer">×</div></div>
+      <div class="drawer-b">
+        <div class="frow"><label>标题 <span class="req">*</span></label><input id="sdName" placeholder="标题"></div>
+        <div class="frow"><label>日期 <span class="req">*</span></label><input id="sdDay" type="date"></div>
+        <div class="frow"><label>时间 <span class="req">*</span></label><input id="sdTime" type="time"></div>
+        <div class="frow"><label>备注</label><textarea id="sdDetail" rows="10" placeholder="补充说明（可选）"></textarea></div>
+      </div>
+      <div class="drawer-f">
+        <button class="btn" data-close-drawer="mSchDrawer">取消</button>
+        <button class="btn primary" id="btnSaveSch">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 日程详情抽屉（只读，CRUD 的 R；锁定与只读模式下同样可看） ========== -->
+  <div class="drawer-mask" id="mSchView">
+    <div class="drawer" role="dialog" aria-label="日程详情">
+      <div class="drawer-h"><h2>日程详情</h2><div class="cl" data-close-drawer="mSchView">×</div></div>
+      <div class="drawer-b" id="svBody"></div>
+      <div class="drawer-f" id="svFoot"></div>
+    </div>
+  </div>
+
+  <!-- 首次运行目录门：未设置 dataDir 时阻断（FR-48） -->
+  <div class="mask" id="dirGate">
+    <div class="modal" style="width:460px">
+      <div class="modal-h"><h2>设置数据保存目录</h2></div>
+      <div class="modal-b">
+        <div class="callout">
+          <span class="i">📁</span>
+          <span>首次使用请选择一个目录存放你的全部数据（聊天、日程、记事、随笔与配置）。该目录即你的备份单元：选择空目录作为新用户开始，选择已有数据目录可直接恢复。</span>
+        </div>
+        <div class="frow" style="margin-top:10px"><div class="hint" id="dirGateHint" style="color:var(--danger)"></div></div>
+      </div>
+      <div class="modal-f">
+        <button class="btn primary" id="btnGatePick">选择目录…</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 模型表单弹窗（列表在页签内，填写用弹窗） -->
+  <div class="mask" id="mModelForm">
+    <div class="modal">
+      <div class="modal-h"><h2 id="mfTitle">添加模型</h2><div class="cl" data-close>×</div></div>
+      <div class="modal-b">
+        <div class="frow"><label>名称 <span class="req">*</span></label><input id="mfName" placeholder="例如：DeepSeek V4 Pro"></div>
+        <div class="frow"><label>API Key <span class="req">*</span></label><input id="mfKey" type="password" placeholder="sk-…"></div>
+        <div class="frow"><label>Base URL <span class="req">*</span></label><input id="mfUrl" placeholder="https://api.deepseek.com">
+          <div class="hint">接口地址；具体路径由「接口协议」决定</div></div>
+        <div class="frow"><label>模型 ID <span class="req">*</span></label><input id="mfModel" placeholder="例如：deepseek-v4-pro"></div>
+        <!-- FR-29：接口协议为必填项 -->
+        <div class="frow"><label>接口协议 <span class="req">*</span></label>
+          <select id="mfProtocol">
+            <option value="chat">Chat Completions（/chat/completions）</option>
+            <option value="responses">Responses（/responses）</option>
+          </select>
+          <div class="hint">两种协议的请求体与流式事件形状不同，必须与服务商一致</div></div>
+        <!-- FR-30：多模态勾选后，对话里的图片附件才会发给它 -->
+        <div class="frow chk"><label class="chk-l"><input type="checkbox" id="mfVision"><span>多模态（视觉）模型</span></label>
+          <div class="hint">勾选后，对话中的图片附件才会随请求发送；未勾选时图片被忽略</div></div>
+      </div>
+      <div class="modal-f">
+        <button class="btn" id="btnTestModel">测试连接</button>
+        <span class="spacer"></span>
+        <button class="btn" data-close>取消</button>
+        <button class="btn primary" id="btnSaveModel">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 联网能力表单弹窗（FR-63a：能力管理，同模型管理） -->
+  <div class="mask" id="mWebForm">
+    <div class="modal">
+      <div class="modal-h"><h2 id="wfTitle">添加联网能力</h2><div class="cl" data-close>×</div></div>
+      <div class="modal-b">
+        <div class="frow"><label>服务商 <span class="req">*</span></label>
+          <select id="wfProvider">
+            <option value="tavily">Tavily Search（一次调用同时返回结果与正文）</option>
+            <option value="brave">Brave Search（独立索引，需配合正文抓取）</option>
+            <option value="searxng">SearXNG（自建，查询不经商业第三方）</option>
+          </select></div>
+        <div class="frow"><label>API Key</label><input id="wfKey" type="password" placeholder="留空表示不改动已有 Key">
+          <div class="hint" id="wfKeyHint">SearXNG 自建实例通常无需 Key</div></div>
+        <div class="frow"><label>端点覆盖</label><input id="wfEndpoint" placeholder="留空使用服务商默认地址">
+          <div class="hint">自建 SearXNG 在此填自己的实例地址</div></div>
+        <div class="frow chk"><label class="chk-l"><input type="checkbox" id="wfEnabled" checked><span>启用此能力</span></label></div>
+      </div>
+      <div class="modal-f">
+        <button class="btn" data-close>取消</button>
+        <button class="btn primary" id="btnSaveWeb">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 对话改名表单（对齐产品 ChatTop 的重命名弹窗：必填，空/同名不落库） -->
+  <div class="mask" id="mConvRename">
+    <div class="modal" style="width:420px">
+      <div class="modal-h"><h2>重命名对话</h2><div class="cl" data-close>×</div></div>
+      <div class="modal-b">
+        <div class="frow"><label>名称</label><input id="crName" placeholder="给这个对话起个名字">
+          <div class="hint">最多 40 字；改名后不再按首条消息自动命名</div></div>
+      </div>
+      <div class="modal-f">
+        <button class="btn" data-close>取消</button>
+        <button class="btn primary" id="btnConvRenameOk">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 头像裁剪弹窗（FR-41）：拖动平移 + 滚轮/滑杆缩放，导出固定 256×256 -->
+  <div class="mask" id="mAvatarCrop">
+    <div class="modal" style="width:420px">
+      <div class="modal-h"><h2>裁剪头像</h2><div class="cl" data-close>×</div></div>
+      <div class="modal-b">
+        <div class="crop-box"><canvas id="cropCanvas" width="256" height="256"></canvas>
+          <div class="crop-ring"></div></div>
+        <div class="frow" style="margin-top:12px"><label>缩放</label>
+          <input type="range" id="cropZoom" min="1" max="4" step="0.01" value="1"></div>
+        <div class="hint">在方框内拖动图片调整位置，滚轮或滑杆缩放；导出为 256×256 PNG，仅存本机</div>
+      </div>
+      <div class="modal-f">
+        <button class="btn" id="btnCropReset">重置</button>
+        <span class="spacer"></span>
+        <button class="btn" data-close>取消</button>
+        <button class="btn primary" id="btnCropSave">使用</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 加载顺序即依赖顺序：日期工具 → 图标 → 状态 → 主题 → 意图 → 渲染 → 面板 → 交互 -->
+  <script src="js/datetime.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/intent.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/panels.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>

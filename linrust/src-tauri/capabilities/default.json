@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Knote 默认能力：核心权限 + 目录选择（数据目录指针用）",
+  "windows": ["main"],
+  "permissions": ["core:default", "dialog:default"]
+}
