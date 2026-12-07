@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Knote",
-  "version": "v1.1.1",
+  "version": "1.1.2",
   "identifier": "com.knote.linrust",
   "build": {
     "beforeDevCommand": "npm run dev",

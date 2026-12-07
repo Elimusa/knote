@@ -1,6 +1,6 @@
 [package]
 name = "linrust"
-version = "1.1.0"
+version = "1.1.2"
 description = "Knote - AI schedule manager (Rust/Tauri backend)"
 edition = "2021"
 rust-version = "1.77"

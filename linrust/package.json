@@ -1,7 +1,7 @@
 {
   "name": "linrust",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.1.2",
   "description": "Knote Rust (Tauri 2) 前端：SolidJS 渲染层",
   "type": "module",
   "scripts": {
