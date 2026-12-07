@@ -19,6 +19,7 @@ const REPO = 'Xenova/bge-small-zh-v1.5';
 const SOURCES = [
   (path) => `https://modelscope.cn/models/${REPO}/resolve/master/${path}`,
   (path) => `https://hf-mirror.com/${REPO}/resolve/main/${path}`,
+  (path) => `https://huggingface.co/${REPO}/resolve/main/${path}`,
 ];
 const FILES = [
   {
